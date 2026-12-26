@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desi Holmes • Investigation desk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1015;color:#eff4f6;font:15px/1.5 system-ui,sans-serif;--mint:#6debc4;--line:#29353e}
+main,header{max-width:1250px;margin:auto;padding:0 4%}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:78px;border-bottom:1px solid var(--line)}
+strong{font-size:21px;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}
+small,.tag,summary{font:12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mint)}
+h1{overflow-wrap:anywhere;max-width:85vw;font-size:clamp(29px,4vw,44px);letter-spacing:-1.7px;line-height:1.15;margin:8px 0}
+h2{font-size:18px;letter-spacing:-.4px;margin:0}
+p{margin:5px 0;color:#aabac6}
+button,textarea,input{font:inherit;color:inherit;border:1px solid #374550;border-radius:8px;background:#19232c;padding:10px 15px}
+button,summary{cursor:pointer}
+button{font-size:14px;font-weight:600}
+button:hover,button:focus-visible{border-color:var(--mint);color:var(--mint)}
+.primary,.primary:hover,.primary:focus-visible{background:var(--mint);color:#09251c;border-color:transparent}
+.primary:disabled{opacity:.45;cursor:default}.primary:hover{background:#a5ffdf}
+.intro{margin:30px 0 24px}
+.grid{display:grid;grid-template-columns:1.43fr 1fr;gap:20px}
+article{border:1px solid var(--line);border-radius:15px;background:#111920;overflow:hidden}
+.pad{padding:20px}
+.scene{position:relative;background:#0c141b}
+.scene svg,img{display:block;width:100%}
+img{max-height:420px;object-fit:contain}
+.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:33px;height:33px;padding:0;background:#ffca71;color:#241701;border:2px solid #ffe2aa;box-shadow:0 0 0 7px #f6bf5628;font: bold 14px monospace}
+.pin:hover,.pin.active{background:var(--mint);color:black;border-color:white}
+textarea,input{width:100%;background:#0b1218;resize:vertical;line-height:1.65;margin:12px 0;display:block}
+textarea{height:190px}
+#run{width:100%;margin-top:16px;padding:14px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:#173330;color:#97ebd6;border-radius:5px;padding:4px 9px;font-size:13px}
+#hint{min-height:48px;font-size:14px}
+#results{margin:24px 0;scroll-margin:18px}
+#results article{padding:20px}
+#results .grid{margin-top:16px;grid-template-columns:1fr 1fr}
+li{margin:10px 0}
+ul{padding-left:20px}
+footer{padding:22px 0 36px;text-align:center;font-size:13px;color:#95a5af}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid,#results .grid{grid-template-columns:1fr}header small{font-size:10px}.pad{padding:15px}.intro{margin:20px 0}textarea{height:170px}}
+@media print{body,article,textarea,input,p,small,footer,.chips span{background:white;color:black}button,header,summary{display:none}.grid,#results .grid{display:block}article{break-inside:avoid}.scene{max-width:410px;margin:auto}textarea,#nameField{display:none}main{padding:0}#printNotes{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+<header><strong><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke="#6debc4" stroke-width="2.5"><circle cx="15" cy="15" r="12"/><path d="M24 24L34 34M8 16a7 7 0 0114 0M11 20q4-13 8 0M15 20v4"/></svg>Desi Holmes</strong><small>● &nbsp; Local session</small></header>
+<main>
+<div class="row intro"><div><small id="meta">DH–024 &nbsp; / &nbsp; Fictional case</small>
+<h1 id="title">The missing sapphire</h1><p id="sub">Patna &nbsp; · &nbsp; Gallery 03 &nbsp; · &nbsp; 21:14 IST</p></div>
+<div class="row"><button id="reset">Load demo</button><button id="fresh">＋ New case</button></div></div>
+<div class="grid">
+<article>
+<div class="row pad"><h2>Scene review</h2><small id="kind">Illustration &nbsp; / &nbsp; 03 markers</small></div>
+<div class="scene" id="demo">
+<svg viewBox="0 0 680 355" role="img" aria-label="Illustrated gallery with an empty jewellery stand, scattered shards and a surveillance camera">
+<defs>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="80" height="42"><path d="M0 21L40 0 80 21 40 42Z" stroke="#314655" stroke-width=".65" fill="none"/></pattern>
+<radialGradient id="light"><stop stop-color="#365568"/><stop offset="1" stop-color="#101d28"/></radialGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#b3efff" stop-opacity=".34"/><stop offset=".55" stop-color="#5392ae" stop-opacity=".09"/><stop offset="1" stop-color="#abebff" stop-opacity=".3"/></linearGradient>
+</defs>
+<path fill="url(#light)" d="M0 0H680V355H0Z"/><path fill="url(#grid)" d="M0 0H680V355H0Z"/>
+<g stroke="#849eab" fill="none"><path d="M20 46V20H46M634 20H660V46M20 309V335H46M634 335H660V309"/></g>
+<path fill="#07121e" opacity=".65" d="M160 224L326 310 630 196 410 154Z"/>
+<path fill="#263d4d" d="M160 166L325 250V304L160 220Z"/><path fill="#132332" d="M325 250L483 166V220L325 304Z"/>
+<path fill="#426377" stroke="#92b9cb" d="M160 166L317 86 483 166 325 250Z"/>
+<path fill="#11232e" d="M179 166L317 96 464 166 325 239Z"/>
+<path fill="#263e51" d="M250 163L316 130 391 163V178L325 212 250 177Z"/>
+<path fill="#46637b" d="M250 163L316 130 391 163 325 197Z"/>
+<ellipse cx="321" cy="162" rx="33" ry="16" fill="#091623" stroke="#afccd9" stroke-dasharray="4 4"/>
+<g stroke="#a4dcea" stroke-linejoin="round" fill="url(#glass)">
+<path d="M160 166V82L317 5 483 82V166L325 250 160 166ZM160 82L325 163 483 82 317 5Z"/>
+<path d="M160 82L325 163V250L160 166ZM325 163L483 82V166L415 202 433 154 397 167 410 138 361 174 373 185 349 205 365 229 325 250Z"/>
+<path d="M431 214L465 204 450 222ZM492 236L512 208 520 233ZM461 258L479 240 486 255ZM537 245L553 241 546 250ZM429 274L448 259 454 282Z"/>
+</g>
+<path d="M568 77L382 232 193 127Z" fill="#70f5d7" opacity=".055" stroke="#6debc4"/>
+<g transform="translate(531 44)"><path d="M54 13H80V-10" fill="none" stroke="#90acb7" stroke-width="8"/><path d="M0 24L49 0 73 12 23 37Z" fill="#accbd6"/><path d="M23 37L73 12V36L23 62Z" fill="#567283"/><path d="M0 24L23 37V62L0 49Z" fill="#223542"/><ellipse cx="11" cy="43" rx="8" ry="11" fill="#071722" stroke="#6debc4"/></g>
+<text x="39" y="315" fill="#96adbb" font-size="12" font-family="monospace">GALLERY / 03</text>
+</svg>
+<button class="pin active" style="left:39%;top:35%" aria-label="Empty mount">1</button>
+<button class="pin" style="left:78%;top:78%" aria-label="Glass fragments">2</button>
+<button class="pin" style="left:88%;top:34%" aria-label="Camera">3</button>
+</div>
+<img id="photo" alt="Attached scene" hidden>
+<div class="pad"><p id="hint" aria-live="polite"></p>
+<div class="row"><button id="camera">Take photo</button><button id="upload">Upload image</button><button id="remove" hidden>Remove</button></div>
+<input type="file" accept="image/*" capture="environment" hidden id="capture"><input type="file" accept="image/*" hidden id="file">
+</div></article>
+<article class="pad"><div class="row"><h2>Field notes</h2><small>Editable</small></div>
+<input hidden id="nameField" placeholder="Case title" maxlength="80" aria-label="Case title">
+<textarea id="notes" maxlength="5000" aria-label="Field notes" placeholder="Describe observations, sources and times."></textarea>
+<div id="printNotes" hidden></div>
+<small>Mentions in notes</small><div class="chips" id="mentions"></div>
+<button class="primary" id="run">Analyse case &nbsp; →</button>
+<p style="font-size:13px;margin-top:12px">Local text matching against six fictional cases. Describe photo details in your notes.</p>
+</article></div>
+<section id="results" hidden tabindex="-1">
+<div class="row"><h2>Investigation brief</h2><button id="print">Print / Save PDF</button></div>
+<div class="grid"><article><small>Closest fictional parallels</small><div id="matches"></div></article>
+<article><small>Questions to verify</small><ul id="checks"></ul><p>These prompts follow keyword mentions, including negated or unverified reports.</p></article></div>
+</section>
+<footer>Demo workspace · No server uploads · Reload clears the session · Use fictional data only</footer>
+</main>
+<script>
+const cases = [["SH001", "Blackmail", "The King of Bohemia seeks help from Sherlock Holmes to retrieve a photograph of him with Irene Adler, which she is using as leverage. The photograph is hidden at her residence. Holmes devises a plan to trick Adler into revealing the photograph's location."], ["SH002", "Murder", "Sherlock Holmes investigates the murder of Enoch Drebber, found in an abandoned house. Clues include a wedding ring and the word RACHE written on the wall in blood. Holmes uncovers that Jefferson Hope poisoned the victim as revenge for past wrongs."], ["SH003", "Murder (suspected supernatural involvement)", "Sir Charles Baskerville dies under mysterious circumstances, rumored to involve a supernatural hound. Holmes discovers that the culprit, Stapleton, uses the family legend to mask his plot to claim the Baskerville inheritance."], ["SH004", "Attempted Murder", "Helen Stoner approaches Holmes about her sister's mysterious death and fears for her own life. Holmes discovers that Dr. Roylott trained a venomous snake to kill, intending to prevent his stepdaughters from inheriting their fortune."], ["SH005", "Theft", "A rare gem, the Blue Carbuncle, is stolen and later found inside a goose. Holmes traces the chain of events to James Ryder, who hid the gem to avoid detection."], ["SH006", "Attempted Murder", "Holmes faces off against his arch-nemesis, Professor Moriarty, at Reichenbach Falls. A struggle ensues, and both are presumed to fall to their deaths, though Holmes later reappears alive."]];
+const $ = id => document.getElementById(id);
+const sample = '21:14 — A gallery guard reports a rare blue gem stolen from a display case. The mount is empty.\n\n21:18 — Glass fragments lie beside the display. A CCTV camera faces the stand. No footage has been reviewed.';
+const tips = ['01 · Empty mount. Check the last inventory record before assuming a theft.','02 · Glass fragments. What do earlier photographs show about the display?','03 · CCTV camera. Verify the field of view and recording times.'];
+const pins = [...document.querySelectorAll('.pin')];
+function select(i){
+  pins.forEach((pin,j)=>pin.classList.toggle('active',i===j));
+  $('hint').textContent=tips[i];
+}
+pins.forEach((pin,i)=>pin.onclick=()=>select(i));
+const rules = [
+ [/\b(gem|sapphire|jewel|stolen|theft|missing|inventory)\b/i,'Property','Could the item have been moved? Compare inventory records with the last confirmed sighting.'],
+ [/\b(glass|shards?|fragments?)\b/i,'Glass','Was the damage already present in earlier photographs?'],
+ [/\b(cctv|camera|footage|video)\b/i,'Video','Does the recording cover the relevant interval? Verify the device clock and any gaps.'],
+ [/\b(guard|witness|reported|reports)\b/i,'Statement','Which details did the witness observe directly? Record the source of each claim.'],
+ [/\b(photograph|photo|letter|message|blackmail)\b/i,'Communication','Can the origin and date of the original material be verified?'],
+ [/\b(blood|ring|snake|hound|struggle|death)\b/i,'Scene detail','Which scene details have independent documentation or specialist confirmation?']
+];
+function extract(){
+  $('results').hidden=true;
+  const value=$('notes').value;
+  $('printNotes').textContent=value;
+  $('run').disabled=!value.trim();
+  const tags=[...new Set(value.match(/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g)||[])];
+  const prompts=[];
+  for(const [pattern,label,prompt] of rules){
+    if(pattern.test(value)){tags.push(label);prompts.push(prompt)}
+  }
+  if(!prompts.length) prompts.push('What independent source could verify the observations in these notes?');
+  if(tags.some(tag=>tag.includes(':'))) prompts.push('Do the recorded times refer to the event or to when it was reported?');
+  $('mentions').replaceChildren(...tags.map(tag=>node('span',tag)));
+  if(!tags.length) $('mentions').textContent='No recognised markers';
+  $('checks').replaceChildren(...prompts.map(q=>node('li',q)));
+}
+function node(tag,value){
+  const el=document.createElement(tag);
+  el.textContent=value;
+  return el;
+}
+// Offline TF-IDF cosine similarity over the six CSV descriptions.
+const stop=new Set('a an the of for from his her he she in at on to was is are and by or that it with as who this has have had be but no not been into found faces'.split(' '));
+const words=s=>(s.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>!stop.has(w));
+const docs=cases.map(c=>words(c[2]));
+const idf=new Map([...new Set(docs.flat())].map(w=>[w,1+Math.log(7/(1+docs.filter(d=>d.includes(w)).length))]));
+function vector(tokens){
+  const v=new Map();
+  for(const w of tokens) v.set(w,(v.get(w)||0)+(idf.get(w)||1+Math.log(7)));
+  const norm=Math.hypot(...v.values())||1;
+  for(const [w,x] of v) v.set(w,x/norm);
+  return v;
+}
+$('run').onclick=()=>{
+  const q=vector(words($('notes').value));
+  const ranks=docs.map((tokens,i)=>{
+    const d=vector(tokens);
+    const overlap=[...d.keys()].filter(w=>q.has(w));
+    return {i,overlap,score:overlap.reduce((n,w)=>n+d.get(w)*q.get(w),0)};
+  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  const box=$('matches');
+  box.replaceChildren();
+  if(!ranks.length) box.append(node('p','No shared terms in the English archive.'));
+  for(const {i,overlap,score} of ranks){
+    const [code,label,description]=cases[i];
+    const detail=document.createElement('details');
+    detail.append(node('summary','Read case'),node('p',description));
+    box.append(node('h3',code+' · '+label),node('p','Shared words — '+overlap.join(', ')),node('p','Cosine similarity '+score.toFixed(3)),detail);
+  }
+  box.append(node('p','Similarity measures wording only. It cannot establish what happened.'));
+  $('results').hidden=false;
+  $('results').focus({preventScroll:true});
+  $('results').scrollIntoView({behavior:'smooth'});
+};
+$('notes').oninput=extract;
+$('nameField').oninput=()=>{$('title').textContent=$('nameField').value.trim()||'Untitled case'};
+$('print').onclick=()=>window.print();
+let isDemo=true, photoURL='';
+function clearPhoto(){
+  if(photoURL) URL.revokeObjectURL(photoURL);
+  photoURL='';
+  $('photo').removeAttribute('src');
+  $('photo').hidden=$('remove').hidden=true;
+  $('demo').hidden=!isDemo;
+  $('kind').textContent=isDemo?'Illustration / 03 markers':'Optional photo';
+  if(isDemo) select(0);
+  else $('hint').textContent='Attach a scene image and describe what you see in the notes.';
+  $('results').hidden=true;
+}
+$('remove').onclick=clearPhoto;
+$('upload').onclick=()=>$('file').click();
+$('camera').onclick=()=>$('capture').click();
+for(const id of ['capture','file']) $(id).onchange=async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>15*1024*1024){
+    $('hint').textContent='Choose a JPEG, PNG or WebP up to 15 MB.';return;
+  }
+  clearPhoto();
+  const url=photoURL=URL.createObjectURL(file);
+  $('photo').src=url;
+  try{await $('photo').decode()}catch{
+    if(photoURL===url){clearPhoto();$('hint').textContent='Unable to read this photo.'}
+    return;
+  }
+  if(photoURL!==url)return;
+  $('photo').hidden=$('remove').hidden=false;
+  $('demo').hidden=true;
+  $('kind').textContent='Local photo';
+  $('hint').textContent='Manual review only. Update the notes to reflect this image.';
+};
+function start(demo){
+  if((photoURL||$('nameField').value||$('notes').value!==(isDemo?sample:''))&&!confirm('Discard current notes and photo?'))return;
+  isDemo=demo;
+  $('nameField').hidden=demo;
+  $('nameField').value='';
+  $('title').textContent=demo?'The missing sapphire':'Untitled case';
+  $('meta').textContent=demo?'DH–024 / Fictional case':'Practice case';
+  $('sub').textContent=demo?'Patna · Gallery 03 · 21:14 IST':'Local draft';
+  $('notes').value=demo?sample:'';
+  clearPhoto();extract();
+  if(!demo)$('nameField').focus();
+}
+$('fresh').onclick=()=>start(false);
+$('reset').onclick=()=>start(true);
+$('notes').value=sample;
+select(0);extract();
+</script></html>
